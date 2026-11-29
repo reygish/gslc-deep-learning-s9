@@ -61,7 +61,7 @@ Close price summary: min **$84.31**, max **$4,831.35**, mean **$1,737.12**.
 | Validation | 496 | Mar 2024 to Jul 2025 |
 | Test | 497 | 20 Jul 2025 to 28 Nov 2026 |
 
-> If `yfinance` doesn't work (it sometimes fails in Google Colab), download [`eth_daily.csv`](eth_daily.csv), upload it in Colab with the folder icon on the left, and run the cell again. The notebook will load the CSV instead.
+> If `yfinance` doesn't work (it sometimes fails in Google Colab), the notebook automatically loads the same data from [`eth_daily.csv`](eth_daily.csv) in this repo through its raw GitHub link, so nothing needs to be uploaded.
 
 ## 4. Performance Analysis
 
@@ -91,15 +91,13 @@ Both models use the same layers: 2 recurrent layers (64 and 32 units), dropout 0
 
 **Conclusion:** daily crypto prices behave close to a random walk, so using only past prices is not enough to predict tomorrow's price. Things I could try next: predict returns (% change) instead of the price, add more features (volume, BTC price, technical indicators), or train the LSTM longer with more patience and a lower learning rate.
 
-**Note about the Mac GPU:** on my MacBook, training on the GPU (tensorflow-metal) was extremely slow for RNN/LSTM, and no epoch finished even after several minutes. RNNs process time steps one by one, so the GPU can't do much in parallel, and tensorflow-metal doesn't have an optimized LSTM kernel. Training on the CPU only took a few seconds per epoch, so the notebook turns the GPU off.
-
 ## 5. Coding
 
 All the code is in [`eth_rnn_lstm.ipynb`](eth_rnn_lstm.ipynb).
 
 **Steps in the notebook**
 1. Import libraries and turn off the GPU
-2. Download data with yfinance (or load `eth_daily.csv`)
+2. Download data with yfinance (or load `eth_daily.csv` from GitHub if that fails)
 3. Plot the price
 4. Preprocessing: log, split, scale, sliding windows
 5. Build and train the SimpleRNN, then the LSTM
